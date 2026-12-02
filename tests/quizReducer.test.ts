@@ -1,12 +1,20 @@
 import { test, expect } from '@playwright/test';
 import { quizReducer } from '../components/quiz/reducers/quizReducer'
-import { QuizState, QuizAction, UserAnswer } from '../components/quiz/types'
+import { QuizState, QuizAction, UserAnswer, Question } from '../components/quiz/types'
+
+const questions: Question[] = [
+    { id: 1, subDomain: 'A', criticalTopic: 'T1', question: 'Q1', options: ['A', 'B'], answer: 'A', explanation: 'E1' },
+    { id: 2, subDomain: 'A', criticalTopic: 'T1', question: 'Q2', options: ['A', 'B'], answer: 'A', explanation: 'E2' },
+    { id: 3, subDomain: 'B', criticalTopic: 'T2', question: 'Q3', options: ['A', 'B'], answer: 'A', explanation: 'E3' },
+    { id: 4, subDomain: 'B', criticalTopic: 'T2', question: 'Q4', options: ['A', 'B'], answer: 'A', explanation: 'E4' },
+    { id: 5, subDomain: 'B', criticalTopic: 'T2', question: 'Q5', options: ['A', 'B'], answer: 'A', explanation: 'E5' },
+]
 
 // Initial state for testing
 const initialState: QuizState = {
+    questions,
     userAnswers: [],
     currentQuestion: 0,
-    totalQuestions: 5,
     score: 0,
     showScore: false,
     showExplanation: false,
@@ -66,6 +74,8 @@ test.describe('quizReducer', () => {
         const action: QuizAction = { type: 'PREV_QUESTION' };
         
         const newState = quizReducer(stateAtQuestion2, action);
+
+        expect(newState.currentQuestion).toBe(1); // Moved to the previous question
     });
 
     test('should handle GO_TO_Question action', () => {

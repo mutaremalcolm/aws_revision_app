@@ -8,7 +8,6 @@ type SubdomainProgressProps = {
 
 const SubdomainProgress: React.FC<SubdomainProgressProps> = ({
                                                                 currentSubDomain,
-                                                                currentCriticalTopic,
                                                                 subDomainProgress,
                                                             }) => (
 <div className='w-full max-w-2xl mb-2'>

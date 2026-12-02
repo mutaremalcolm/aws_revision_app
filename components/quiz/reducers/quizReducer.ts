@@ -21,7 +21,6 @@ export const quizReducer = (state: QuizState, action: QuizAction): QuizState => 
                 newUserAnswers[existingAnswerIndex] = {
                     ...newUserAnswers[existingAnswerIndex],
                     selectedOption: option,
-                    answer: option,
                     isCorrect
                 };
             } else {
@@ -30,7 +29,6 @@ export const quizReducer = (state: QuizState, action: QuizAction): QuizState => 
                 const newAnswer: UserAnswer = {
                     question: currentQuestion.id.toString(),
                     selectedOption: option,
-                    answer: option,
                     isCorrect
                 };
                 
@@ -122,7 +120,7 @@ export const quizReducer = (state: QuizState, action: QuizAction): QuizState => 
                 ...state,
                 isDropdownOpen: false
             };
-        ``
+        
         case 'UPDATE_SUBDOMAIN_PROGRESS':
             return {
                 ...state,

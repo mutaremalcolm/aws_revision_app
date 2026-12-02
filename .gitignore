@@ -39,3 +39,4 @@ context.config.json
 context.txt
 .idea
 
+playwright/.cache

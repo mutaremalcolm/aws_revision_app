@@ -33,7 +33,7 @@ const cloudPractitionerQuestions = [
     ...cloudPractitionerDeployingOperating,
     ...cloudPractitionerGlobalInfrastructure,
     ...cloudPractitionerCoreServices,
-    ...cloudPractitionerBillingSupportResources,
+    ...cloudPractitionerTechnologySupportResources,
     ...cloudPractitionerPricingModels,
     ...cloudPractitionerAccountStructures,
     ...cloudPractitionerBillingSupportResources,

@@ -2,39 +2,34 @@
 
 import { FaMoon, FaSun } from "react-icons/fa";
 import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Header() {
-  const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);``
-
-  if (!mounted) return null;
+  const { resolvedTheme, setTheme } = useTheme();
 
   return (
-    <header className={`${ theme === 'light' ? 'bg-white text-black' : 'bg-[#232e3d]'} border-b-2 border-[#545b63] text-black dark:text-white shadow-lg`}>
-      <nav className="container px-4 flex justify-between items-center py-2 min-w-full">
-        <a href="/" className="flex items-center space-x-2 text-xl font-bold">
+    <header className="border-b-2 border-[#545b63] bg-white text-black shadow-lg dark:bg-[#232e3d] dark:text-white">
+      <nav className="container flex min-w-full items-center justify-between px-4 py-2">
+        <Link href="/" className="flex items-center space-x-2 text-xl font-bold">
           <Image
             src="/aws360logo.png"
             alt="AWS 360 Logo"
             width={40}
             height={40}
+            className="h-auto w-10"
           />
-          <span className={`${ theme === 'light' ? 'text-black' : 'text-white' }`}>AWS 360</span>
-        </a>
+          <span>AWS 360</span>
+        </Link>
 
-        <div className="flex space-x-4 items-center">
+        <div className="flex items-center space-x-4">
           <button
-            onClick={() => setTheme(theme === "light" ? "dark" : "light")}
-            className="ml-4 rounded-lg bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-600 transition-all duration-300 focus:outline-none"
+            onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+            className="ml-4 rounded-lg bg-gray-200 text-gray-800 transition-all duration-300 hover:bg-gray-300 focus:outline-none dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600"
             aria-label="Toggle Dark Mode"
           >
-            {theme === "light" ? <FaMoon /> : <FaSun />}
+            <FaMoon className="dark:hidden" />
+            <FaSun className="hidden dark:block" />
           </button>
         </div>
       </nav>
